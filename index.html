@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>MRediter | Меню, каталог, AI консультант</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #05050A;
+            font-family: 'Segoe UI', 'Inter', system-ui, -apple-system, 'Roboto', sans-serif;
+            color: #EEEEFF;
+            line-height: 1.5;
+            padding: 2rem 1.5rem;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        /* шапка и меню */
+        .hero {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        h1 {
+            font-size: 3rem;
+            background: linear-gradient(135deg, #ffffff, #c084fc);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .menu-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.2rem;
+            margin: 2rem 0 1.5rem;
+        }
+
+        .menu-btn {
+            background: #11111c;
+            border: 1.5px solid #a855f7;
+            color: #e9d5ff;
+            padding: 0.7rem 1.8rem;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .menu-btn:hover {
+            background: #a855f7;
+            color: #05050A;
+            box-shadow: 0 0 12px #a855f7;
+        }
+
+        /* каталог-панель */
+        .catalog-panel, .questions-panel {
+            background: #0c0c16;
+            border-radius: 32px;
+            padding: 1.8rem;
+            margin: 1rem 0 2rem;
+            border: 1px solid #2e2a4a;
+            transition: 0.2s;
+        }
+
+        .service-row {
+            background: #0a0a10;
+            border-radius: 28px;
+            padding: 1rem 1.4rem;
+            margin-bottom: 1rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            border-left: 3px solid #c084fc;
+        }
+
+        .service-info h3 {
+            font-size: 1.4rem;
+        }
+
+        .price-tag {
+            font-size: 1.5rem;
+            font-weight: bold;
+            background: #18122E;
+            padding: 0.2rem 1rem;
+            border-radius: 40px;
+        }
+
+        .tg-btn-small {
+            background: #1F1B2E;
+            border: 1px solid #aa6eff;
+            padding: 0.4rem 1.2rem;
+            border-radius: 40px;
+            text-decoration: none;
+            color: white;
+            font-weight: 500;
+        }
+
+        /* чат-стили для ИИ */
+        .chat-container {
+            background: #07070f;
+            border-radius: 28px;
+            padding: 1rem;
+            margin-top: 1rem;
+        }
+
+        .chat-messages {
+            height: 280px;
+            overflow-y: auto;
+            background: #04040a;
+            border-radius: 24px;
+            padding: 1rem;
+            margin-bottom: 0.8rem;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .bot-msg, .user-msg {
+            max-width: 85%;
+            padding: 8px 14px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+
+        .bot-msg {
+            background: #18122E;
+            align-self: flex-start;
+            border-bottom-left-radius: 4px;
+        }
+
+        .user-msg {
+            background: #2a2550;
+            align-self: flex-end;
+            border-bottom-right-radius: 4px;
+        }
+
+        .chat-input-area {
+            display: flex;
+            gap: 12px;
+        }
+
+        .chat-input {
+            flex: 1;
+            background: #0f0f1c;
+            border: 1px solid #443e70;
+            padding: 12px;
+            border-radius: 40px;
+            color: white;
+            font-size: 0.9rem;
+        }
+
+        .chat-send {
+            background: #a855f7;
+            border: none;
+            padding: 0 18px;
+            border-radius: 40px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .footer {
+            margin-top: 2rem;
+            text-align: center;
+            font-size: 0.7rem;
+            color: #6a6a8b;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="hero">
+        <h1>MRediter</h1>
+        <p>монтаж + AI консультант</p>
+        <div class="menu-buttons">
+            <button class="menu-btn" id="catalogBtn">📂 Посмотреть каталог</button>
+            <button class="menu-btn" id="questionsBtn">💬 Вопросы (AI консультант)</button>
+        </div>
+    </div>
+
+    <!-- Панель КАТАЛОГА (изначально скрыта) -->
+    <div id="catalogPanel" class="catalog-panel" style="display: none;">
+        <h2 style="margin-bottom: 1rem;">🧾 Каталог услуг</h2>
+        <div class="service-row">
+            <div class="service-info"><h3>Reels / Shorts</h3><div>до 60 сек, динамика, субтитры</div></div>
+            <div class="price-tag">350 ₽</div>
+            <a href="https://t.me/Ggribochik" target="_blank" class="tg-btn-small">📲 заказать →</a>
+        </div>
+        <div class="service-row">
+            <div class="service-info"><h3>ТикТок / Instagram</h3><div>виральный монтаж, хуки</div></div>
+            <div class="price-tag">400 ₽</div>
+            <a href="https://t.me/Ggribochik" target="_blank" class="tg-btn-small">📲 заказать →</a>
+        </div>
+        <div class="service-row">
+            <div class="service-info"><h3>YouTube Shorts</h3><div>вертикалка, удержание</div></div>
+            <div class="price-tag">350 ₽</div>
+            <a href="https://t.me/Ggribochik" target="_blank" class="tg-btn-small">📲 заказать →</a>
+        </div>
+        <div class="service-row">
+            <div class="service-info"><h3>🎞️ BIG PRODUCTION</h3><div>видео 1 час+, подкасты, летсплеи, влоги</div></div>
+            <div class="price-tag">от 3 500 ₽</div>
+            <a href="https://t.me/Ggribochik" target="_blank" class="tg-btn-small">📨 обсудить</a>
+        </div>
+        <div style="margin-top: 1rem; text-align: center;">⬇️ все заказы через Telegram ⬇️</div>
+    </div>
+
+    <!-- Панель ВОПРОСЫ + ИИ (изначально скрыта) -->
+    <div id="questionsPanel" class="questions-panel" style="display: none;">
+        <h2>🤖 AI консультант MRediter</h2>
+        <p>Спрашивай про цены, сроки, форматы — я отвечу.</p>
+        <div class="chat-container">
+            <div class="chat-messages" id="chatMessages">
+                <div class="bot-msg">Привет! Я AI-помощник MRediter. Чем могу помочь? 🔥</div>
+            </div>
+            <div class="chat-input-area">
+                <input type="text" id="chatInput" class="chat-input" placeholder="Напиши вопрос...">
+                <button id="sendChatBtn" class="chat-send">➤</button>
+            </div>
+        </div>
+        <div style="font-size: 0.75rem; margin-top: 12px; text-align: center;">Если AI не справится — напиши в Telegram <strong>@Ggribochik</strong></div>
+    </div>
+
+    <div class="footer">
+        MRediter • все услуги в каталоге • консультант онлайн • связь @Ggribochik
+    </div>
+</div>
+
+<script>
+    // простая логика показа/скрытия панелей
+    const catalogBtn = document.getElementById('catalogBtn');
+    const questionsBtn = document.getElementById('questionsBtn');
+    const catalogPanel = document.getElementById('catalogPanel');
+    const questionsPanel = document.getElementById('questionsPanel');
+
+    function hideAll() {
+        catalogPanel.style.display = 'none';
+        questionsPanel.style.display = 'none';
+    }
+
+    catalogBtn.addEventListener('click', () => {
+        hideAll();
+        catalogPanel.style.display = 'block';
+        window.scrollTo({ top: catalogPanel.offsetTop - 20, behavior: 'smooth' });
+    });
+
+    questionsBtn.addEventListener('click', () => {
+        hideAll();
+        questionsPanel.style.display = 'block';
+        window.scrollTo({ top: questionsPanel.offsetTop - 20, behavior: 'smooth' });
+    });
+
+    // ------ ИИ  отвечалка (ключевые слова + логика) ------
+    const chatMessagesDiv = document.getElementById('chatMessages');
+    const chatInput = document.getElementById('chatInput');
+    const sendBtn = document.getElementById('sendChatBtn');
+
+    function getBotReply(userText) {
+        const text = userText.toLowerCase();
+        // цены
+        if (text.match(/цен|сколько стоит|стоимость|прайс|дорого|price/i)) {
+            return "💰 Короткие монтажи (Reels/Shorts/ТТ) — 350–400 ₽. Видео от 1 часа — от 3500 ₽ (обсуждаем в Telegram).";
+        }
+        // сроки
+        if (text.match(/срок|когда сделаеш|готово|быстро|долго/i)) {
+            return "⏱️ Обычно короткий ролик готов за 1-2 дня. Длинное видео — от 3 дней. Точные сроки после задачи.";
+        }
+        // формат / что монтируешь
+        if (text.match(/формат|вертикал|горизонтал|ютьюб|тикток|инста|shorts/i)) {
+            return "📱 Монтирую вертикалку (Shorts, Reels, TikTok) и горизонтальные видео для YouTube / ВК. Летсплеи, подкасты, интервью — тоже.";
+        }
+        // оплата / как заказать
+        if (text.match(/как заказать|оплата|связь|telegram|заказ/i)) {
+            return "📲 Заказать можно через Telegram @Ggribochik. Оплата после утверждения черновика — безопасно.";
+        }
+        // примеры работ / портфолио
+        if (text.match(/портфолио|пример|работы|посмотреть/i)) {
+            return "🎬 Примеры работ вышлю в Telegram @Ggribochik — скину подходящие под твой стиль.";
+        }
+        // универсальный ответ
+        return "❓ Уточни вопрос (цены, сроки, форматы, портфолио) или напиши напрямую в Telegram @Ggribochik — отвечу быстро.";
+    }
+
+    function addMessage(sender, message) {
+        const msgDiv = document.createElement('div');
+        msgDiv.classList.add(sender === 'bot' ? 'bot-msg' : 'user-msg');
+        msgDiv.innerText = message;
+        chatMessagesDiv.appendChild(msgDiv);
+        chatMessagesDiv.scrollTop = chatMessagesDiv.scrollHeight;
+    }
+
+    function handleUserMessage() {
+        const userMsg = chatInput.value.trim();
+        if (!userMsg) return;
+        addMessage('user', userMsg);
+        chatInput.value = '';
+
+        // имитация обработки AI
+        setTimeout(() => {
+            const reply = getBotReply(userMsg);
+            addMessage('bot', reply);
+        }, 300);
+    }
+
+    sendBtn.addEventListener('click', handleUserMessage);
+    chatInput.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') handleUserMessage();
+    });
+</script>
+</body>
+</html>
